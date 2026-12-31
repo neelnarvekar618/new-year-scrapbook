@@ -94,7 +94,7 @@ function updateTime() {
   seek.value = audio.currentTime;
   $('#clock').textContent = clock(audio.currentTime) + ' / ' + clock(duration);
 }
-// A 33 1/3 rpm platter moves 200 degrees per second at full speed.
+const degreesPerSecond = 360 / 12; // One slow revolution every 12 seconds.
 const platter = $('.vinyl');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let angle = 0, speed = 0, target = 0, frame = 0, last = 0;
@@ -119,7 +119,7 @@ function spin() {
 }
 reduced.addEventListener('change', spin);
 for (const media of [audio, video]) {
-  media.addEventListener('playing', () => { target = 200; spin(); });
+  media.addEventListener('playing', () => { target = degreesPerSecond; spin(); });
   for (const event of ['pause','waiting','ended','error']) {
     media.addEventListener(event, () => {
       if ((media === audio ? video : audio).paused) { target = 0; spin(); }
