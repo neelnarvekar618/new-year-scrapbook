@@ -118,11 +118,11 @@ function spin() {
   }
 }
 reduced.addEventListener('change', spin);
-for (const media of [audio, video]) {
+for (const media of (c.song && c.silentVideo ? [audio] : [audio, video])) {
   media.addEventListener('playing', () => { target = degreesPerSecond; spin(); });
   for (const event of ['pause','waiting','ended','error']) {
     media.addEventListener(event, () => {
-      if ((media === audio ? video : audio).paused) { target = 0; spin(); }
+      if (c.silentVideo || (media === audio ? video : audio).paused) { target = 0; spin(); }
     });
   }
 }
@@ -147,7 +147,7 @@ if (c.song) {
 }
 playSong.onclick = async () => {
   if (!audio.paused) return audio.pause();
-  video.pause();
+  if (!c.silentVideo) video.pause();
   message.textContent = '';
   try { await startTrack(); }
   catch (error) { if(error.name !== 'AbortError') message.textContent = 'The song could not be played.'; }
@@ -168,6 +168,7 @@ function setVolume(level) {
 volume.oninput = () => setVolume(+volume.value);
 $('#mute').onclick = () => setVolume(+volume.value ? 0 : lastVolume);
 
+if (c.silentVideo) video.muted = true;
 if (c.video) video.src = asset(c.video);
 video.poster = asset(c.poster);
 video.setAttribute('aria-label',c.videoTitle);
@@ -178,13 +179,13 @@ function resetVideo() {
   video.controls = false;
 }
 startVideo.onclick = async () => {
-  audio.pause();
+  if (!c.silentVideo) audio.pause();
   message.textContent = '';
   try { await video.play(); }
   catch (error) { if (error.name !== 'AbortError') message.textContent = 'The video could not be played.'; }
 };
 video.onplay = () => {
-  audio.pause();
+  if (!c.silentVideo) audio.pause();
   video.controls = true;
   startVideo.hidden = true;
 };

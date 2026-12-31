@@ -10,8 +10,9 @@ const config = {
   musicHeading: 'Play the song',
   videoTitle: 'Our Story',
   songTitle: 'Until I Found You — Stephen Sanchez',
-  songStart: 35, // seconds, first play and replay only
-  song: '', // e.g. 'assets/music/our-song.mp3'
+  songStart: 0, // The supplied recording is already trimmed at 0:35.
+  song: 'assets/music/our-song.mp3',
+  silentVideo: true,
   video: 'assets/videos/sample.mp4',
   poster: image('song-photo-2.jpg'),
   songPhotos: [image('song-photo-1.jpg'), image('song-photo-2.jpg')],
