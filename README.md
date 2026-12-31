@@ -10,7 +10,7 @@ Edit website/config.js to set names, nickname, dates, headings, the twelve parag
 - Place your song at assets/music/our-song.mp3 and set song to 'assets/music/our-song.mp3'.
 - Place your movie at assets/videos/our-story.mp4 and set video to 'assets/videos/our-story.mp4'. Update poster to use your own thumbnail. The silent sample montage is an independent movie. Replacing the images will not change the movie.
 - Update kitten to change the closing artwork. The animal stickers work best on white or transparent backgrounds.
-- The sample couple is fictional. Remove unused sample files before sharing. The year setting updates the heading. Update the journal paragraphs separately for a new year.
+- The illustrated scenes are AI-generated from a couple portrait. Remove unused sample files before sharing. The year setting updates the heading. Update the journal paragraphs separately for a new year.
 
 ## Playback and privacy
 
