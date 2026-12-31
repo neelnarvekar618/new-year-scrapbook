@@ -237,11 +237,10 @@ button:focus-visible,.btn:focus-visible{outline:3px solid #6934bc;outline-offset
 #startVideo{inset:0;transform:none}
 #startVideo span:first-child{left:16px;top:12px}
 #startVideo:focus-visible{outline-offset:-4px}
-.trackPlay,.btn-icon,.fileLink{display:inline-flex;align-items:center;justify-content:center;padding:0}
+.trackPlay,.btn-icon{display:inline-flex;align-items:center;justify-content:center;padding:0}
 .trackPlay:hover,.trackPlay:focus{background:#6833af;color:white}
 .trackPlay use,.moviePlay use{fill:currentColor}
 #clock{font-size:.76rem;font-variant-numeric:tabular-nums}
-.fileLink{gap:6px;min-height:44px;color:#644988;font-size:.95rem}
 .journal h2{column-gap:clamp(6px,1vw,12px)}
 .tilt{rotate:-2deg}
 .memory:nth-of-type(even) .tilt{rotate:2deg}

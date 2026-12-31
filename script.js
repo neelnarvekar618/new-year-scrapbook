@@ -24,7 +24,7 @@ $('.openButton').onclick = () => {
   $('#song').focus({preventScroll:true});
   $('#song').scrollIntoView();
 };
-$('#songHeading span').textContent = c.musicHeading;
+$('#songHeading span').textContent = c.song ? c.musicHeading : c.videoTitle;
 document.querySelectorAll('.songPic img').forEach((img,i) => img.src = asset(c.songPhotos[i]));
 $('#wrapped span').textContent = c.year + ' ' + c.journalTitle;
 $('.ending h2 span').textContent = c.finalHeading;
@@ -82,7 +82,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   });
 }
 
-// Native media controls. Local preview files stay in memory until replaced or closed.
+// Show music controls only when a soundtrack is configured.
 const audio = $('audio'), video = $('video');
 const startVideo = $('#startVideo'), playSong = $('#playSong');
 const volume = $('.volume'), seek = $('#seek'), message = $('[role=alert]');
@@ -97,36 +97,23 @@ function updateTime() {
 function showPlayback(playing) {
   $('.vinyl').classList.toggle('spinning', playing);
   art(playSong.querySelector('svg'), playing ? 'Pause' : 'Play');
-  playSong.setAttribute('aria-label', !audio.src ? 'Choose song' : playing ? 'Pause song' : 'Play song');
+  playSong.setAttribute('aria-label', playing ? 'Pause song' : 'Play song');
 }
-function chooseLocal(input, target, callback) {
-  input.onchange = () => {
-    const file = input.files[0];
-    if (!file) return;
-    target.pause();
-    if (target.src.startsWith('blob:')) URL.revokeObjectURL(target.src);
-    message.textContent = '';
-    target.src = URL.createObjectURL(file);
-    callback(file);
-    input.value = '';
-  };
-}
-function setSongTitle(name) {
-  $('#choose').textContent = name;
-  $('#replaceSong').hidden = !audio.src;
+if (c.song) {
+  audio.src = asset(c.song);
+  $('#songTitle').textContent = c.songTitle;
+  $('.musicBar').hidden = false;
   showPlayback(false);
+  $('.openButton').addEventListener('click', () => {
+    if (audio.paused && video.paused) audio.play().catch(() => showPlayback(false));
+  });
 }
-if (c.song) audio.src = asset(c.song);
-setSongTitle(c.song ? c.songTitle : 'Add our song');
-$('#choose').onclick = $('#replaceSong').onclick = () => $('#songFile').click();
-chooseLocal($('#songFile'),audio,file => setSongTitle(file.name));
 playSong.onclick = async () => {
-  if (!audio.src) return $('#songFile').click();
   if (!audio.paused) return audio.pause();
   video.pause();
   message.textContent = '';
   try { await audio.play(); }
-  catch (error) { if(error.name !== 'AbortError') message.textContent = 'Choose a playable MP3 or WAV file.'; }
+  catch (error) { if(error.name !== 'AbortError') message.textContent = 'The song could not be played.'; }
 };
 audio.onplaying = () => showPlayback(true);
 audio.onpause = audio.onended = audio.onwaiting = () => showPlayback(false);
@@ -148,27 +135,25 @@ if (c.video) video.src = asset(c.video);
 video.poster = asset(c.poster);
 video.setAttribute('aria-label',c.videoTitle);
 startVideo.setAttribute('aria-label','Play ' + c.videoTitle);
-startVideo.firstElementChild.textContent = c.videoTitle;
-$('#replaceVideo').onclick = () => $('#movieFile').click();
+startVideo.firstElementChild.textContent = c.song ? c.videoTitle : String(c.year);
 function resetVideo() {
   startVideo.hidden = false;
   video.controls = false;
+  if (!c.song) $('.vinyl').classList.remove('spinning');
 }
-chooseLocal($('#movieFile'),video,() => {
-  resetVideo();
-  video.removeAttribute('poster');
-  $('#replaceVideo span').textContent = 'Change video';
-});
 startVideo.onclick = async () => {
-  if (!video.src) return $('#movieFile').click();
   audio.pause();
   message.textContent = '';
   try { await video.play(); }
-  catch (error) { if (error.name !== 'AbortError') message.textContent = 'Choose a playable MP4 or WebM video.'; }
+  catch (error) { if (error.name !== 'AbortError') message.textContent = 'The video could not be played.'; }
 };
 video.onplay = () => {
   audio.pause();
   video.controls = true;
   startVideo.hidden = true;
 };
+if (!c.song) {
+  video.onplaying = () => $('.vinyl').classList.add('spinning');
+  video.onwaiting = video.onpause = () => $('.vinyl').classList.remove('spinning');
+}
 video.onended = resetVideo;
