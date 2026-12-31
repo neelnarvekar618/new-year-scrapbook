@@ -1,7 +1,7 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
 const c = config;
-const asset = path => window.embeddedFiles?.[path] || path;
+const asset = path => window.embeddedFiles?.[path] || (path.startsWith('assets/') ? path + '?v=7' : path);
 
 // Reuse a single inline set of hand-drawn SVG shapes and Lucide icons.
 function art(svg, name) {
