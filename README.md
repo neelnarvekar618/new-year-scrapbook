@@ -14,7 +14,7 @@ Edit website/config.js to set names, nickname, dates, headings, the twelve parag
 
 ## Playback and privacy
 
-The song and video pickers preview local files for the current page session. Choose the file, then press play. One player pauses when the other starts. The record follows the song and respects reduced motion. Some phones use the device volume buttons. The site has no external media requests or trackers. Anyone with access to the hosted copy can access its bundled media.
+Visitors see only playback controls. With a configured track, the surprise button starts the music and the song continues during scrolling. Playing the movie pauses the song. With no track, the music player stays hidden and the vinyl follows the movie. Some phones use the device volume buttons. The site has no external media requests or trackers. Anyone with access to the hosted copy can access its bundled media.
 
 Bootstrap and Lucide licenses are in vendor. Font licenses are in fonts.
 
