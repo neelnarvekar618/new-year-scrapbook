@@ -14,7 +14,7 @@ Edit website/config.js to set names, nickname, dates, headings, the twelve parag
 
 ## Playback and privacy
 
-Visitors see only playback controls. With a configured track, the surprise button starts the music and the song continues during scrolling. The silent sample movie plays alongside the song. Set silentVideo to false for a movie with its own audio. With no track, the music player stays hidden and the vinyl follows the movie. Some phones use the device volume buttons. The site has no external media requests or trackers. Anyone with access to the hosted copy can access its bundled media.
+Visitors see only playback controls. With a configured track, playing the silent montage starts the music and the song continues during scrolling. The silent sample movie plays alongside the song. Set silentVideo to false for a movie with its own audio. With no track, the music player stays hidden and the vinyl follows the movie. Some phones use the device volume buttons. The site has no external media requests or trackers. Anyone with access to the hosted copy can access its bundled media.
 
 Bootstrap and Lucide licenses are in vendor. Font licenses are in fonts.
 

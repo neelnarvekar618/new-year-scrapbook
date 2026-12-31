@@ -65,7 +65,6 @@ button,input[type=range]{cursor:pointer;touch-action:manipulation}
 .coverShot{width:24.5%;top:50%;left:48%;translate:-50% -50%}
 .polaroid,.print{background:#fffefb;padding:5.6% 5.6% 14%;box-shadow:0 1px 2px #3a1b1b22,0 5px 14px #341b1d29,0 16px 40px #33201f0e;transition:transform .32s ease}
 .polaroid img{width:100%;aspect-ratio:1;object-fit:cover}
-@media (hover:hover){.polaroid:hover,.snapshot img:hover,.print:hover{transform:translateY(-5px) rotate(-2deg) scale(1.04)}}
 .leftHeart{width:8.3%;top:38%;left:-9%;rotate:-26deg}
 .rightHeart{width:8.2%;right:-5%;top:1%;rotate:27deg}
 .headlineRays{width:7%;right:-8.5%;top:59%;rotate:39deg}
@@ -104,8 +103,6 @@ button,input[type=range]{cursor:pointer;touch-action:manipulation}
 .trackPlay{width:48px;height:48px;background:#7441be;color:white}
 .btn-icon{width:40px;height:44px}
 .btn-link{gap:6px;min-height:44px;color:#644988;font-size:.95rem}
-input[type=range]{height:22px;accent-color:#8053c2}
-.volume{width:clamp(45px,6vw,100px)}
 .journal{max-width:1170px;width:83%;padding:100px 0}
 .journal h2{font-size:clamp(2.35rem,4.8vw,5rem);margin-bottom:5%}
 .journal h2 svg{width:1em}
@@ -177,7 +174,6 @@ input[type=range]{height:22px;accent-color:#8053c2}
   .pets{aspect-ratio:1;height:auto;width:min(31vw,180px)}
   .trackPlay{width:42px;height:42px}
   .musicBar{margin-top:14px}
-  .volume{width:13vw}
   .journal{padding:12vw 0 0;width:min(84%,500px)}
   .journal h2{font-size:8vw;gap:6px;margin-bottom:12%}
   .memory{flex-direction:column;gap:34px;margin-bottom:19%;text-align:center}
@@ -208,8 +204,6 @@ input[type=range]{height:22px;accent-color:#8053c2}
 }
 .memory:nth-of-type(3) .print img{object-position:center 0%}
 @media(max-width:365px){
-  .musicBar>div:first-of-type>div{flex-direction:column;align-items:flex-start;gap:0}
-  .musicBar .truncate{max-width:100%}
   .leftHeart{left:-2%}
   .smallGlint{left:13%;top:-13%}
 }
@@ -243,7 +237,6 @@ button:focus-visible,.btn:focus-visible{outline:3px solid #6934bc;outline-offset
 .trackPlay,.btn-icon{display:inline-flex;align-items:center;justify-content:center;padding:0}
 .trackPlay:hover,.trackPlay:focus{background:#6833af;color:white}
 .trackPlay use,.moviePlay use{fill:currentColor}
-#clock{font-size:.76rem;font-variant-numeric:tabular-nums}
 .journal h2{column-gap:clamp(6px,1vw,12px)}
 .tilt{rotate:-2deg}
 .memory:nth-of-type(even) .tilt{rotate:2deg}
@@ -259,3 +252,50 @@ button:focus-visible,.btn:focus-visible{outline:3px solid #6934bc;outline-offset
 .waiting .tilt{opacity:0;transform:translateX(-22px) rotate(3deg)}
 .waiting:nth-of-type(even) .tilt{transform:translateX(22px) rotate(-3deg)}
 .waiting .snapshot{opacity:0;transform:scale(.84)}
+
+/* Cut-paper foreground over the printed page */
+.cutout{
+  position:absolute;display:block;pointer-events:none;z-index:2;
+  width:min(19vw,30svh,320px);aspect-ratio:1;
+  background:url('assets/images/stickers.webp') no-repeat 0 0 / 200% 200%;
+  filter:drop-shadow(0 3px 1px #52303522) drop-shadow(0 11px 9px #48314221);
+  animation:floatPaper 5s ease-in-out infinite;
+}
+.girl{left:-1%;bottom:1%;rotate:-6deg}
+.boy{right:-1%;bottom:1%;background-position:100% 0;rotate:6deg;animation-delay:-2.2s}
+.together{left:2%;bottom:4%;background-position:0 100%;rotate:-4deg}
+.hug{right:3%;bottom:5%;background-position:100% 100%;rotate:5deg}
+@keyframes floatPaper{50%{transform:perspective(900px) translateY(-6px) rotateY(6deg) rotateX(3deg)}}
+.coverBlock h1{filter:drop-shadow(0 2px 0 #7441b5) drop-shadow(0 4px 0 #6935ac) drop-shadow(0 8px 5px #5d358526)}
+.polaroid,.print,.snapshot img{
+  box-shadow:0 1px 0 #e1d8cb,0 3px 0 #f6eee5,0 5px 7px #38243a21,0 17px 30px -9px #38243a3b;
+  transition:transform .24s ease-out,box-shadow .3s ease-out
+}
+.print,.polaroid{transform-style:preserve-3d}
+.print .detail{transform:translateZ(18px);filter:drop-shadow(0 3px 2px #40243c29)}
+.print .tape{transform:translateZ(2px)}
+.movie{border:6px solid white;box-shadow:0 2px 0 #e2d9cc,0 12px 26px #31203226}
+.musicBar{font-size:.94rem;color:#5c455d;max-width:100%;margin-top:15px}
+.musicBar .trackPlay{width:40px;height:40px;box-shadow:0 3px #572593}
+.musicBar .btn-icon{flex-shrink:0}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .polaroid:hover,.print:hover,.snapshot img:hover{
+    transform:perspective(850px) translateY(-5px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)) scale(1.035);
+    box-shadow:0 2px 0 #f0e6db,0 5px 7px #38243a22,0 24px 36px -9px #38243a4a
+  }
+}
+@media(max-aspect-ratio:1/1){
+  .cutout{width:min(31vw,21svh)}
+  .together,.hug{width:min(28vw,18svh);bottom:1%}
+}
+@media(max-width:767px){
+  .girl,.boy{width:min(33vw,18svh);bottom:0}
+  .coverBlock h1{filter:drop-shadow(0 2px 0 #713bb7) drop-shadow(0 5px 4px #5d358524)}
+  .together{width:min(24vw,14svh)}
+  .hug{width:min(26vw,16svh)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .waiting .tilt{transform:perspective(950px) rotateY(-17deg) translateY(16px)}
+  .waiting:nth-of-type(even) .tilt{transform:perspective(950px) rotateY(17deg) translateY(16px)}
+  .waiting .snapshot{transform:perspective(650px) rotateX(26deg) scale(.9)}
+}

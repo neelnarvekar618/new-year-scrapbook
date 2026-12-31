@@ -7,9 +7,9 @@
   <title>Happy New Year</title>
   <link rel="icon" href="heart.svg">
   <link rel="stylesheet" href="vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script defer src="config.js"></script>
-  <script defer src="script.js"></script>
+  <script defer src="script.js?v=6"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="position-absolute" width="0" height="0" aria-hidden="true">
@@ -31,7 +31,8 @@
     <svg data-art="Flowers" class="flowers position-absolute top-0 start-0"></svg>
     <svg data-art="Flowers" class="flowers position-absolute bottom-0 end-0 turn"></svg>
     <svg data-art="Garland" class="garland position-absolute top-0 end-0"></svg>
-    <img class="hamster position-absolute" src="assets/images/hamster.webp" alt="">
+    <i aria-hidden="true" class="cutout girl"></i>
+    <i aria-hidden="true" class="cutout boy"></i>
     <div class="coverBlock position-relative">
       <h1>
         <svg aria-hidden="true" viewBox="0 0 1000 568" preserveAspectRatio="none">
@@ -77,17 +78,8 @@
         <div class="musicBar d-flex align-items-center" hidden>
           <audio preload="metadata"></audio>
           <button class="btn rounded-circle trackPlay flex-shrink-0" id="playSong"><svg data-art="Play" width="20"></svg></button>
-          <div class="flex-grow-1">
-            <div class="d-flex align-items-center gap-2 justify-content-between">
-              <span id="songTitle" class="truncate text-truncate fw-bold"></span>
-              <span id="clock" class="text-nowrap">0:00 / 0:00</span>
-            </div>
-            <input id="seek" aria-label="Song position" class="w-100 d-block" type="range" disabled min="0" max="1" value="0" step=".05">
-          </div>
-          <div class="d-flex align-items-center">
-            <button class="btn-icon" aria-label="Mute song" id="mute"><svg data-art="Volume2" width="19"></svg></button>
-            <input type="range" aria-label="Song volume" value="1" min="0" max="1" step=".01" class="volume">
-          </div>
+          <span id="songTitle" class="text-truncate"></span>
+          <button class="btn-icon ms-auto" aria-label="Mute song" id="mute"><svg data-art="Volume2" width="19"></svg></button>
         </div>
         <p role="alert" class="text-center"></p>
       </div>
@@ -116,7 +108,7 @@
     <svg data-art="Flowers" class="flowers position-absolute top-0 start-0"></svg>
     <svg data-art="Flowers" class="flowers position-absolute bottom-0 end-0 turn"></svg>
     <svg data-art="Garland" class="garland position-absolute top-0 end-0"></svg>
-    <img alt="" width="625" height="625" loading="lazy" src="assets/images/cats.webp" class="pets position-absolute">
+    <i aria-hidden="true" class="cutout together"></i>
     <div class="photoCircle position-relative d-grid reveal">
       <svg viewBox="0 0 400 400" aria-hidden="true" class="wash position-absolute w-100">
         <filter id="wash"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="4" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="33" xChannelSelector="R" yChannelSelector="G"/></filter>
@@ -135,6 +127,7 @@
   <section class="page ending position-relative d-flex flex-column justify-content-center align-items-center text-center">
     <svg data-art="Flowers" class="flowers position-absolute top-0 start-0"></svg>
     <svg data-art="Garland" class="garland position-absolute top-0 end-0"></svg>
+    <i aria-hidden="true" class="cutout hug"></i>
     <h2 class="reveal"><span></span><span class="d-block"></span></h2>
     <div class="bouquet position-relative reveal">
       <img width="625" height="625" loading="lazy" class="w-100 drift" alt="An orange kitten with a pink bow holding flowers for you">

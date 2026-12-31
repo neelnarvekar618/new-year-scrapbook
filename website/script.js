@@ -85,15 +85,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 // Show music controls only when a soundtrack is configured.
 const audio = $('audio'), video = $('video');
 const startVideo = $('#startVideo'), playSong = $('#playSong');
-const volume = $('.volume'), seek = $('#seek'), message = $('[role=alert]');
-const clock = seconds => Math.floor(seconds/60) + ':' + String(Math.floor(seconds%60)).padStart(2,'0');
-function updateTime() {
-  const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
-  seek.disabled = !duration;
-  seek.max = duration || 1;
-  seek.value = audio.currentTime;
-  $('#clock').textContent = clock(audio.currentTime) + ' / ' + clock(duration);
-}
+const message = $('[role=alert]');
 const degreesPerSecond = 360 / 12; // One slow revolution every 12 seconds.
 const platter = $('.vinyl');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -139,11 +131,7 @@ function showPlayback(playing) {
 if (c.song) {
   audio.src = asset(c.song);
   $('#songTitle').textContent = c.songTitle;
-  $('.musicBar').hidden = false;
   showPlayback(false);
-  $('.openButton').addEventListener('click', () => {
-    if (audio.paused && video.paused) startTrack().catch(() => showPlayback(false));
-  });
 }
 playSong.onclick = async () => {
   if (!audio.paused) return audio.pause();
@@ -154,19 +142,24 @@ playSong.onclick = async () => {
 };
 audio.onplaying = () => showPlayback(true);
 audio.onpause = audio.onended = audio.onwaiting = () => showPlayback(false);
-audio.onloadedmetadata = audio.ontimeupdate = audio.onemptied = updateTime;
-seek.oninput = () => { audio.currentTime = +seek.value; updateTime(); };
-let lastVolume = 1;
-function setVolume(level) {
-  if (level > 0) lastVolume = level;
-  audio.volume = level;
-  audio.muted = level === 0;
-  volume.value = level;
-  art($('#mute svg'), level ? 'Volume2' : 'VolumeX');
-  $('#mute').setAttribute('aria-label', level ? 'Mute song' : 'Unmute song');
-}
-volume.oninput = () => setVolume(+volume.value);
-$('#mute').onclick = () => setVolume(+volume.value ? 0 : lastVolume);
+$('#mute').onclick = () => {
+  audio.muted = !audio.muted;
+  art($('#mute svg'), audio.muted ? 'VolumeX' : 'Volume2');
+  $('#mute').setAttribute('aria-label', audio.muted ? 'Unmute song' : 'Mute song');
+};
+
+// Wait for actual playback. Buffering, resuming and replaying the short
+// montage must never restart the longer soundtrack or undo a manual pause.
+let trackStarted = false;
+video.addEventListener('playing', () => {
+  if (!c.song || !c.silentVideo || trackStarted) return;
+  trackStarted = true;
+  $('.musicBar').hidden = false;
+  startTrack().catch(() => {
+    showPlayback(false);
+    message.textContent = 'Tap play below the video to hear the song.';
+  });
+});
 
 if (c.silentVideo) video.muted = true;
 if (c.video) video.src = asset(c.video);
@@ -190,3 +183,27 @@ video.onplay = () => {
   startVideo.hidden = true;
 };
 video.onended = resetVideo;
+
+// A small tilt keeps the faces readable and the paper edges in view.
+const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
+for (const paper of document.querySelectorAll('.polaroid,.print,.snapshot img')) {
+  let pending = 0;
+  const clear = () => {
+    cancelAnimationFrame(pending);
+    paper.style.removeProperty('--pitch');
+    paper.style.removeProperty('--yaw');
+  };
+  paper.addEventListener('pointermove', event => {
+    if (reduced.matches || !finePointer.matches || event.pointerType === 'touch') return;
+    cancelAnimationFrame(pending);
+    pending = requestAnimationFrame(() => {
+      const box = paper.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width - .5;
+      const y = (event.clientY - box.top) / box.height - .5;
+      paper.style.setProperty('--pitch', -y * 13 + 'deg');
+      paper.style.setProperty('--yaw', x * 15 + 'deg');
+    });
+  });
+  paper.addEventListener('pointerleave', clear);
+  paper.addEventListener('pointercancel', clear);
+}
