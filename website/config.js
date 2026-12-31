@@ -9,7 +9,8 @@ const config = {
   cover: image('cover.jpg'),
   musicHeading: 'Play the song',
   videoTitle: 'Our Story',
-  songTitle: 'Our song',
+  songTitle: 'Until I Found You — Stephen Sanchez',
+  songStart: 35, // seconds, first play and replay only
   song: '', // e.g. 'assets/music/our-song.mp3'
   video: 'assets/videos/sample.mp4',
   poster: image('song-photo-2.jpg'),
