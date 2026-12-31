@@ -94,8 +94,45 @@ function updateTime() {
   seek.value = audio.currentTime;
   $('#clock').textContent = clock(audio.currentTime) + ' / ' + clock(duration);
 }
+// A 33 1/3 rpm platter moves 200 degrees per second at full speed.
+const platter = $('.vinyl');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let angle = 0, speed = 0, target = 0, frame = 0, last = 0;
+function turn(now) {
+  const dt = Math.max(0, (now - last) / 1000);
+  last = now;
+  const tau = target ? 0.18 : 0.32;
+  const next = target + (speed - target) * Math.exp(-dt / tau);
+  angle = (angle + target * dt + (speed - next) * tau) % 360;
+  speed = Math.abs(next - target) < 0.5 ? target : next;
+  platter.style.setProperty('--angle', angle + 'deg');
+  frame = speed || target ? requestAnimationFrame(turn) : 0;
+}
+function spin() {
+  if (reduced.matches) {
+    cancelAnimationFrame(frame);
+    frame = speed = 0;
+  } else if (!frame && (speed || target)) {
+    last = performance.now();
+    frame = requestAnimationFrame(turn);
+  }
+}
+reduced.addEventListener('change', spin);
+for (const media of [audio, video]) {
+  media.addEventListener('playing', () => { target = 200; spin(); });
+  for (const event of ['pause','waiting','ended','error']) {
+    media.addEventListener(event, () => {
+      if ((media === audio ? video : audio).paused) { target = 0; spin(); }
+    });
+  }
+}
+function startTrack() {
+  if (audio.ended || audio.currentTime === 0) {
+    audio.currentTime = Number(c.songStart) || 0;
+  }
+  return audio.play();
+}
 function showPlayback(playing) {
-  $('.vinyl').classList.toggle('spinning', playing);
   art(playSong.querySelector('svg'), playing ? 'Pause' : 'Play');
   playSong.setAttribute('aria-label', playing ? 'Pause song' : 'Play song');
 }
@@ -105,14 +142,14 @@ if (c.song) {
   $('.musicBar').hidden = false;
   showPlayback(false);
   $('.openButton').addEventListener('click', () => {
-    if (audio.paused && video.paused) audio.play().catch(() => showPlayback(false));
+    if (audio.paused && video.paused) startTrack().catch(() => showPlayback(false));
   });
 }
 playSong.onclick = async () => {
   if (!audio.paused) return audio.pause();
   video.pause();
   message.textContent = '';
-  try { await audio.play(); }
+  try { await startTrack(); }
   catch (error) { if(error.name !== 'AbortError') message.textContent = 'The song could not be played.'; }
 };
 audio.onplaying = () => showPlayback(true);
@@ -139,7 +176,6 @@ startVideo.firstElementChild.textContent = c.song ? c.videoTitle : String(c.year
 function resetVideo() {
   startVideo.hidden = false;
   video.controls = false;
-  if (!c.song) $('.vinyl').classList.remove('spinning');
 }
 startVideo.onclick = async () => {
   audio.pause();
@@ -152,8 +188,4 @@ video.onplay = () => {
   video.controls = true;
   startVideo.hidden = true;
 };
-if (!c.song) {
-  video.onplaying = () => $('.vinyl').classList.add('spinning');
-  video.onwaiting = video.onpause = () => $('.vinyl').classList.remove('spinning');
-}
 video.onended = resetVideo;

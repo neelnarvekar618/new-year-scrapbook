@@ -79,9 +79,12 @@ button,input[type=range]{cursor:pointer;touch-action:manipulation}
 #song .flowers{width:14vw}
 .songGrid{width:min(90vw,1400px);grid-template-columns:1fr .96fr;gap:9%}
 .recordArea{aspect-ratio:1.02}
-.vinyl{width:91%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#ffffff0e 0 1px,transparent 1.2px 3px),conic-gradient(from -32deg,#0b0c12,#293045 8%,#0c0c12 17%,#141521 33%,#363344 39%,#0a0a0f 45%,#161619 57%,#0b0c12 64%,#2c3442 75%,#101019 84%,#0b0c12);box-shadow:inset 0 0 0 6px #121217,0 6px 9px #311f182b;display:grid;place-items:center;animation:turn 8s linear infinite paused}
-.spinning{animation-play-state:running}
-@keyframes turn{to{transform:rotate(360deg)}}
+.vinyl{width:91%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#ffffff0e 0 1px,transparent 1.2px 3px),conic-gradient(from -32deg,#0b0c12,#293045 8%,#0c0c12 17%,#141521 33%,#363344 39%,#0a0a0f 45%,#161619 57%,#0b0c12 64%,#2c3442 75%,#101019 84%,#0b0c12);box-shadow:inset 0 0 0 6px #121217,0 6px 9px #311f182b;display:grid;place-items:center;position:relative;isolation:isolate}
+/* The light stays fixed as the label and fine wear marks rotate. */
+.vinyl::before{content:"";position:absolute;inset:2%;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 12%,#04030699 12.2% 12.8%,transparent 13% 17%),conic-gradient(transparent 22deg,#fff2 23deg,transparent 25deg 210deg,#fff1 211deg,transparent 215deg);transform:rotate(var(--angle,0deg))}
+.vinyl div{position:relative;transform:rotate(var(--angle,0deg));container-type:inline-size}
+.vinyl div::before{content:"♥";position:absolute;inset:5%;border-radius:50%;border:1px solid #dbbbcc;text-align:center;color:#bf5774;font:24cqw/1.55 Georgia,serif}
+.vinyl div::after{content:"SIDE A";position:absolute;bottom:17%;width:100%;text-align:center;letter-spacing:.12em;color:#655060;font:700 8cqw Nunito,sans-serif}
 .vinyl div{width:35%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#19171a 0 3%,#fffdf6 3.6%);box-shadow:0 0 0 7px #111}
 .songPic{position:absolute;right:0;width:39%;padding:2% 2% 5%}
 .songPic0{top:8%;rotate:-10deg;z-index:1}
